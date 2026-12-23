@@ -1,0 +1,294 @@
+{
+  "spriteCount": 36,
+  "sprites": {
+    "player": {
+      "path": "assets/sprites/player.png",
+      "width": 192,
+      "height": 672,
+      "bytes": 9956
+    },
+    "bedbg": {
+      "path": "assets/sprites/bedbg.png",
+      "width": 384,
+      "height": 320,
+      "bytes": 1516
+    },
+    "arcbg": {
+      "path": "assets/sprites/arcbg.png",
+      "width": 480,
+      "height": 352,
+      "bytes": 1777
+    },
+    "courtbg": {
+      "path": "assets/sprites/courtbg.png",
+      "width": 480,
+      "height": 448,
+      "bytes": 7833
+    },
+    "b_poster-a": {
+      "path": "assets/sprites/b_poster-a.png",
+      "width": 32,
+      "height": 32,
+      "bytes": 251
+    },
+    "b_trophy-shelf": {
+      "path": "assets/sprites/b_trophy-shelf.png",
+      "width": 64,
+      "height": 32,
+      "bytes": 270
+    },
+    "b_wardrobe": {
+      "path": "assets/sprites/b_wardrobe.png",
+      "width": 64,
+      "height": 64,
+      "bytes": 297
+    },
+    "b_headphones": {
+      "path": "assets/sprites/b_headphones.png",
+      "width": 32,
+      "height": 32,
+      "bytes": 267
+    },
+    "b_basketball": {
+      "path": "assets/sprites/b_basketball.png",
+      "width": 24,
+      "height": 24,
+      "bytes": 276
+    },
+    "b_bookshelf": {
+      "path": "assets/sprites/b_bookshelf.png",
+      "width": 64,
+      "height": 64,
+      "bytes": 387
+    },
+    "b_desk": {
+      "path": "assets/sprites/b_desk.png",
+      "width": 128,
+      "height": 64,
+      "bytes": 820
+    },
+    "b_chair": {
+      "path": "assets/sprites/b_chair.png",
+      "width": 32,
+      "height": 48,
+      "bytes": 271
+    },
+    "b_plant": {
+      "path": "assets/sprites/b_plant.png",
+      "width": 32,
+      "height": 48,
+      "bytes": 419
+    },
+    "b_poster-b": {
+      "path": "assets/sprites/b_poster-b.png",
+      "width": 32,
+      "height": 32,
+      "bytes": 251
+    },
+    "b_window": {
+      "path": "assets/sprites/b_window.png",
+      "width": 96,
+      "height": 48,
+      "bytes": 446
+    },
+    "b_bed": {
+      "path": "assets/sprites/b_bed.png",
+      "width": 64,
+      "height": 96,
+      "bytes": 395
+    },
+    "b_rug": {
+      "path": "assets/sprites/b_rug.png",
+      "width": 128,
+      "height": 64,
+      "bytes": 278
+    },
+    "a_cabinet-pong": {
+      "path": "assets/sprites/a_cabinet-pong.png",
+      "width": 32,
+      "height": 64,
+      "bytes": 470
+    },
+    "a_cabinet-snake": {
+      "path": "assets/sprites/a_cabinet-snake.png",
+      "width": 32,
+      "height": 64,
+      "bytes": 468
+    },
+    "a_cabinet-invaders": {
+      "path": "assets/sprites/a_cabinet-invaders.png",
+      "width": 32,
+      "height": 64,
+      "bytes": 471
+    },
+    "a_pinball": {
+      "path": "assets/sprites/a_pinball.png",
+      "width": 64,
+      "height": 96,
+      "bytes": 680
+    },
+    "a_racing": {
+      "path": "assets/sprites/a_racing.png",
+      "width": 64,
+      "height": 96,
+      "bytes": 722
+    },
+    "a_prize-counter": {
+      "path": "assets/sprites/a_prize-counter.png",
+      "width": 128,
+      "height": 64,
+      "bytes": 557
+    },
+    "c_hoop": {
+      "path": "assets/sprites/c_hoop.png",
+      "width": 96,
+      "height": 68,
+      "bytes": 827
+    },
+    "c_basketball": {
+      "path": "assets/sprites/c_basketball.png",
+      "width": 24,
+      "height": 24,
+      "bytes": 276
+    },
+    "c_bench": {
+      "path": "assets/sprites/c_bench.png",
+      "width": 96,
+      "height": 32,
+      "bytes": 257
+    },
+    "c_streetlight": {
+      "path": "assets/sprites/c_streetlight.png",
+      "width": 32,
+      "height": 96,
+      "bytes": 287
+    },
+    "n0": {
+      "path": "assets/sprites/n0.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 2749
+    },
+    "n1": {
+      "path": "assets/sprites/n1.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 2727
+    },
+    "n2": {
+      "path": "assets/sprites/n2.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 2652
+    },
+    "n3": {
+      "path": "assets/sprites/n3.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 2780
+    },
+    "n4": {
+      "path": "assets/sprites/n4.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 2685
+    },
+    "n5": {
+      "path": "assets/sprites/n5.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 2650
+    },
+    "s1": {
+      "path": "assets/sprites/s1.png",
+      "width": 192,
+      "height": 672,
+      "bytes": 9994
+    },
+    "s2": {
+      "path": "assets/sprites/s2.png",
+      "width": 192,
+      "height": 672,
+      "bytes": 10102
+    },
+    "s3": {
+      "path": "assets/sprites/s3.png",
+      "width": 192,
+      "height": 672,
+      "bytes": 10043
+    }
+  },
+  "portrait": "assets/portrait.jpg",
+  "apartmentLayout": [
+    {
+      "key": "window",
+      "x": 144,
+      "y": 8
+    },
+    {
+      "key": "poster-a",
+      "x": 16,
+      "y": 14
+    },
+    {
+      "key": "poster-b",
+      "x": 56,
+      "y": 14
+    },
+    {
+      "key": "trophy-shelf",
+      "x": 272,
+      "y": 16
+    },
+    {
+      "key": "rug",
+      "x": 128,
+      "y": 176
+    },
+    {
+      "key": "desk",
+      "x": 128,
+      "y": 56
+    },
+    {
+      "key": "chair",
+      "x": 176,
+      "y": 118
+    },
+    {
+      "key": "headphones",
+      "x": 256,
+      "y": 72
+    },
+    {
+      "key": "bed",
+      "x": 8,
+      "y": 96
+    },
+    {
+      "key": "bookshelf",
+      "x": 312,
+      "y": 56
+    },
+    {
+      "key": "wardrobe",
+      "x": 312,
+      "y": 160
+    },
+    {
+      "key": "plant",
+      "x": 336,
+      "y": 264
+    },
+    {
+      "key": "plant",
+      "x": 8,
+      "y": 260
+    },
+    {
+      "key": "basketball",
+      "x": 96,
+      "y": 240
+    }
+  ]
+}

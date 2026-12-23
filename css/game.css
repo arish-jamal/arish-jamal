@@ -1,0 +1,273 @@
+/* World Canvas */
+#world-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Top-left HUD pill */
+#hud {
+  position: fixed;
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--neon-gold-soft);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+}
+
+#hud .hud-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#hud .hud-room {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--neon-teal-soft);
+  letter-spacing: 0.02em;
+}
+
+#hud .hud-coin {
+  color: var(--neon-gold);
+  font-weight: 700;
+}
+
+#hud .hud-boost {
+  color: var(--neon-pink-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Right-side floating vertical dock (Menu, Console, Music, Map, Settings) */
+#side-dock {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg), var(--glow-purple);
+}
+
+#side-dock button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  border-radius: 13px;
+  font-size: 18px;
+  box-shadow: 0 2px 0 rgba(8, 10, 28, 0.7);
+  flex-direction: column;
+  gap: 1px;
+}
+
+#side-dock button .dock-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  line-height: 1;
+}
+
+/* Floating tooltip on hover (desktop) */
+@media (hover: hover) and (min-width: 640px) {
+  #side-dock button::after {
+    content: attr(data-tip);
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+    background: rgba(12, 15, 38, 0.96);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  }
+  #side-dock button:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Animated equalizer bars for Music button */
+#btn-music.playing {
+  border-color: var(--neon-teal);
+  box-shadow: 0 0 12px rgba(62, 230, 196, 0.28);
+}
+
+#btn-music .eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+#btn-music .eq i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  background: var(--text-muted);
+  border-radius: 2px;
+  transition: height 0.2s, background 0.2s;
+}
+
+#btn-music.playing .eq i {
+  background: var(--neon-teal);
+  animation: eqPulse 0.85s ease-in-out infinite alternate;
+}
+#btn-music.playing .eq i:nth-child(2) { animation-delay: 0.2s; }
+#btn-music.playing .eq i:nth-child(3) { animation-delay: 0.42s; }
+
+@keyframes eqPulse {
+  from { height: 4px; }
+  to   { height: 14px; }
+}
+
+/* Action bar bottom-right */
+#action-bar {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+#btn-action {
+  min-width: 112px;
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f081a;
+  background: linear-gradient(180deg, #ff9ed2 0%, #f46cb6 100%);
+  border-color: #ffc4e4;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #701a4b, 0 0 20px rgba(255, 79, 191, 0.35);
+}
+
+#btn-exit {
+  font-size: 13px;
+  padding: 8px 13px;
+  border-color: var(--neon-gold);
+  color: var(--neon-gold-soft);
+}
+
+/* Subtle bottom-left key hints (desktop) */
+#key-hints {
+  position: fixed;
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.kbd-chip {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(12, 15, 38, 0.68);
+  border: 1px solid rgba(139, 124, 240, 0.25);
+  border-radius: 7px;
+  padding: 3px 7px;
+}
+.kbd-chip b {
+  color: var(--neon-teal-soft);
+  font-family: var(--font-mono);
+}
+
+/* Toast notification */
+#toast {
+  position: fixed;
+  top: calc(18px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 30;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(14, 17, 42, 0.94);
+  border: 1px solid var(--neon-gold);
+  color: var(--neon-gold-soft);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 200, 87, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 600px) {
+  #key-hints { display: none; }
+  #side-dock {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    transform: none;
+    gap: 5px;
+    padding: 5px;
+    border-radius: 14px;
+  }
+  #side-dock button {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
+  #side-dock button .dock-label {
+    font-size: 8px;
+  }
+  #hud {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  #hud .hud-room {
+    font-size: 14px;
+  }
+  #btn-action {
+    min-width: 96px;
+    min-height: 46px;
+    font-size: 14px;
+  }
+}

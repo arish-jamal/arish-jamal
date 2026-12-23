@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pixel Universe — Arish Jamal</title>
+  <meta name="description" content="A playable neon pixel-art RPG world that doubles as Arish Jamal's developer portfolio, pixel studio, and creative build console.">
+  <meta name="theme-color" content="#090b1f">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+  <!-- Fullscreen Pixel RPG World -->
+  <canvas id="world-canvas" aria-label="Pixel Universe neon city world"></canvas>
+
+  <!-- Top-left minimal HUD -->
+  <div id="hud" aria-live="off"></div>
+
+  <!-- Toast notifications -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Right-side floating vertical dock (Menu, Console, Music, Map, Settings) -->
+  <aside id="side-dock" aria-label="Quick controls">
+    <button id="btn-menu" class="gold" data-tip="Portfolio & Card" aria-label="Open portfolio menu">
+      <span>☰</span>
+      <span class="dock-label">Menu</span>
+    </button>
+    <button id="btn-console" data-tip="Build Console (~)" aria-label="Open creative build console">
+      <span style="color:#7dff8a;font-family:var(--font-mono);font-weight:700">&gt;_</span>
+      <span class="dock-label">Build</span>
+    </button>
+    <button id="btn-music" class="playing" data-tip="Music: On (M)" aria-label="Toggle music" aria-pressed="true">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="dock-label">Music</span>
+    </button>
+    <button id="btn-map" data-tip="District Map (Tab)" aria-label="Open map">
+      <span>🗺</span>
+      <span class="dock-label">Map</span>
+    </button>
+    <button id="btn-settings" data-tip="Settings" aria-label="Open settings">
+      <span>⚙</span>
+      <span class="dock-label">Gear</span>
+    </button>
+  </aside>
+
+  <!-- Subtle bottom-left desktop key hints -->
+  <div id="key-hints" aria-hidden="true">
+    <span class="kbd-chip"><b>WASD</b> Move</span>
+    <span class="kbd-chip"><b>E</b> Interact</span>
+    <span class="kbd-chip"><b>~</b> Build Console</span>
+    <span class="kbd-chip"><b>Tab</b> Map</span>
+    <span class="kbd-chip"><b>M</b> Music</span>
+  </div>
+
+  <!-- Contextual bottom-right action controls -->
+  <div id="action-bar">
+    <button id="btn-exit" hidden>⬅ Exit room</button>
+    <button id="btn-action" hidden></button>
+  </div>
+
+  <!-- Modal backdrop & panel -->
+  <div id="modal-backdrop"></div>
+  <div id="box" role="dialog" aria-modal="true" hidden></div>
+
+  <!-- Creative Dev Console (build pixel art, patterns, blueprints) -->
+  <section id="con" aria-label="Creative build console" hidden>
+    <header class="con-head">
+      <span class="con-title">
+        <span class="con-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>build-console ~</span>
+      </span>
+      <div class="con-head-right">
+        <div class="ai-style-toggle" role="group" aria-label="AI Art style mode">
+          <button type="button" data-ai-style="standard" class="on" title="Standard AI image style">Standard</button>
+          <button type="button" data-ai-style="pixel" title="Appends ', 16-bit pixel art, cyberpunk style'">16-bit Pixel Art</button>
+        </div>
+        <button id="con-close" class="ghost" aria-label="Close console">✕</button>
+      </div>
+    </header>
+    <div class="con-chips">
+      <button data-con-cmd="generate cyberpunk samurai cat in neon rain" class="chip-ai">✦ generate cat</button>
+      <button data-con-cmd="build neon city moon rocket">build city</button>
+      <button data-con-cmd="draw">draw studio</button>
+      <button data-con-cmd="pattern wave">pattern wave</button>
+      <button data-con-cmd="pattern matrix">matrix</button>
+      <button data-con-cmd="innovate">innovate</button>
+      <button data-con-cmd="projects">projects</button>
+      <button data-con-cmd="links">links ↗</button>
+      <button data-con-cmd="tp lab">tp lab</button>
+    </div>
+    <div id="out" aria-live="polite"></div>
+    <div class="con-input-row">
+      <span class="con-prompt">arish@lab:~$</span>
+      <input id="ci" placeholder="generate <prompt>, build <prompt>, draw, pattern, or help" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="con-send" class="con-send-btn" type="button" aria-label="Run command">↵</button>
+    </div>
+  </section>
+
+  <!-- Portfolio side drawer -->
+  <aside id="site" aria-label="Developer portfolio" hidden></aside>
+
+  <!-- Modular game & portfolio scripts -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/assets.js"></script>
+  <script defer src="js/ai-art.js"></script>
+  <script defer src="js/art-engine.js"></script>
+  <script defer src="js/innovation.js"></script>
+  <script defer src="js/console.js"></script>
+  <script defer src="js/portfolio.js"></script>
+  <script defer src="js/games.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/world.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
