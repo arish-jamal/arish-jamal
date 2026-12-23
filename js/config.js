@@ -9,8 +9,8 @@ PU.CONFIG = {
   DISCORD_HANDLE: "ar1shjamal",
   PLAYER_NAME: "ar1sh",
   REAL_NAME: "Arish Jamal",
-  EMAIL: "ar1shjamal@gmail.com",
-  NOW: "Currently studying & building",
+  EMAIL: "arish2007jamal@gmail.com",
+  NOW: "Currently studying ,building and breaking",
   CAMPUS: "B.Tech CSE (AI/ML)",
   MUSIC_URL: "", // Optional: paste an MP3 URL here to replace the built-in synth
   GEMINI_MODEL: "gemini-3.1-flash-lite-image",
@@ -28,8 +28,8 @@ PU.APP_LINKS = [
   {
     id: "Email",
     app: "Email",
-    handle: "ar1shjamal@gmail.com",
-    url: "mailto:ar1shjamal@gmail.com",
+    handle: "arish2007jamal@gmail.com",
+    url: "mailto:arish2007jamal@gmail.com",
     color: "#ffc857",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg>`,
   },
@@ -72,7 +72,7 @@ PU.LINKS = {
   GitHub: "https://github.com/arish-jamal",
   LinkedIn: "https://www.linkedin.com/in/ar1shjamal",
   Resume: "",
-  Email: "mailto:ar1shjamal@gmail.com",
+  Email: "mailto:arish2007jamal@gmail.com",
   Instagram: "https://www.instagram.com/ar1sh.aj/",
   Discord: "https://discord.com/users/1393611091526811679",
 };
