@@ -6,7 +6,7 @@
 
 <br>
 
-[![Launch World](https://img.shields.io/badge/▶%20LAUNCH%20PIXEL%20UNIVERSE-3ee6c4?style=for-the-badge&logoColor=090b1f)](https://arish-jamal.github.io/ar1shjamal/)
+[![Launch World](https://img.shields.io/badge/▶%20LAUNCH%20PIXEL%20UNIVERSE-3ee6c4?style=for-the-badge&logoColor=090b1f)](https://ar1shjamal.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub%20↗-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/arish-jamal)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn%20↗-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ar1shjamal)
 [![Instagram](https://img.shields.io/badge/Instagram%20↗-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/ar1sh.aj/)
