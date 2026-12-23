@@ -116,8 +116,9 @@
   };
 
   const draw = () => {
-    const W = innerWidth;
-    const Hh = innerHeight;
+    const vp = window.visualViewport;
+    const W = Math.round(vp ? vp.width : innerWidth);
+    const Hh = Math.round(vp ? vp.height : innerHeight);
     if (canvas.width !== W || canvas.height !== Hh) {
       canvas.width = W;
       canvas.height = Hh;
@@ -130,14 +131,30 @@
     g.imageSmoothingEnabled = false;
     PU.R(g, 0, 0, W, Hh, "#090b1f");
 
-    const base = W < Hh ? Math.max(0.82, W / 480) : Math.max(0.95, Hh / 600);
-    const fit = Math.min(W / room.w, Hh / room.h);
-    const z = room.out ? base : Math.max(W < Hh ? 0.8 : 0.95, Math.min(2, fit));
+    const isPortrait = W < Hh;
+    const isShort = Hh < 520;
+    const padL = isPortrait ? 8 : 16;
+    const padR = isShort ? 12 : W < 640 ? 58 : 76;
+    const padT = isShort ? 50 : 60;
+    const padB = isShort ? 48 : 66;
+    const availW = Math.max(160, W - padL - padR);
+    const availH = Math.max(160, Hh - padT - padB);
+
+    const outZoom = isPortrait
+      ? Math.max(0.68, Math.min(1.15, W / 500))
+      : Math.max(0.85, Math.min(1.35, Hh / 620));
+    const fitZoom = Math.min(availW / room.w, availH / room.h);
+    const z = room.out
+      ? outZoom
+      : Math.max(isPortrait ? 0.52 : 0.65, Math.min(2.1, fitZoom));
+
     const at = (p, v, s) => (s < v / z ? (s - v / z) / 2 : Math.max(0, Math.min(s - v / z, p - v / z / 2)));
+    const camX = room.out ? at(P.x, W, room.w) : room.w < availW / z ? (room.w - W / z) / 2 + (padR - padL) / (2 * z) : at(P.x, W, room.w);
+    const camY = room.out ? at(P.y, Hh, room.h) : room.h < availH / z ? (room.h - Hh / z) / 2 + (padB - padT) / (2 * z) : at(P.y, Hh, room.h);
 
     g.save();
     g.scale(z, z);
-    g.translate(-at(P.x, W, room.w), -at(P.y, Hh, room.h));
+    g.translate(-camX, -camY);
     g.drawImage(room.bg, 0, 0);
 
     for (const o of room.objs) if (o.flat) g.drawImage(o.i, o.x, o.y);
@@ -262,7 +279,7 @@
       }
     }
 
-    cam = [z, at(P.x, W, room.w), at(P.y, Hh, room.h)];
+    cam = [z, camX, camY];
     g.restore();
 
     // Smooth atmospheric rain outdoors
@@ -282,9 +299,9 @@
     g.fillStyle = shade;
     g.fillRect(0, 0, W, Hh);
 
-    // Compact outdoor minimap (bottom-left above hints)
-    if (room.out && !PU.world.isModal()) {
-      const mw = Math.round(Math.max(84, Math.min(138, W * 0.2, Hh * 0.17)));
+    // Compact outdoor minimap (hidden on very short landscape phones so view stays clean)
+    if (room.out && !PU.world.isModal() && Hh >= 460) {
+      const mw = Math.round(Math.max(76, Math.min(138, W * 0.2, Hh * 0.16)));
       const mh = Math.round(mw * 1.2);
       const my = Hh - mh - (W > 600 ? 46 : 16);
       g.globalAlpha = 0.9;

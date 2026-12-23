@@ -9,8 +9,8 @@ PU.CONFIG = {
   DISCORD_HANDLE: "ar1shjamal",
   PLAYER_NAME: "ar1sh",
   REAL_NAME: "Arish Jamal",
-  EMAIL: "arish2007jamal@gmail.com",
-  NOW: "Currently studying ,building and breaking",
+  EMAIL: "ar1shjamal@gmail.com",
+  NOW: "Currently studying & building",
   CAMPUS: "B.Tech CSE (AI/ML)",
   MUSIC_URL: "", // Optional: paste an MP3 URL here to replace the built-in synth
   GEMINI_MODEL: "gemini-3.1-flash-lite-image",
@@ -28,8 +28,8 @@ PU.APP_LINKS = [
   {
     id: "Email",
     app: "Email",
-    handle: "arish2007jamal@gmail.com",
-    url: "mailto:arish2007jamal@gmail.com",
+    handle: "ar1shjamal@gmail.com",
+    url: "mailto:ar1shjamal@gmail.com",
     color: "#ffc857",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg>`,
   },
@@ -72,30 +72,53 @@ PU.LINKS = {
   GitHub: "https://github.com/arish-jamal",
   LinkedIn: "https://www.linkedin.com/in/ar1shjamal",
   Resume: "",
-  Email: "mailto:arish2007jamal@gmail.com",
+  Email: "mailto:ar1shjamal@gmail.com",
   Instagram: "https://www.instagram.com/ar1sh.aj/",
   Discord: "https://discord.com/users/1393611091526811679",
 };
 
 PU.WORK = [
   [
+    "Pixel Universe",
+    "JavaScript · CSS · Python · HTML",
+    "This playable neon pixel-art RPG portfolio — Neon District, streetball, arcade mini-games, AI Art Build Console, 16×16 Pixel Studio & Spotify Daily Jukebox.",
+    "Live at ar1shjamal.vercel.app.",
+    "https://github.com/arish-jamal/arish-jamal",
+  ],
+  [
     "CineMatch",
-    "TypeScript · Recommendations · Web",
-    "Movie recommendations based on what you like, served instantly with clean filtering.",
+    "TypeScript · Python · TF-IDF · CSS",
+    "Content-based movie recommender across ~40,000 films. Search titles, hover posters for plot & cast, and discover similar picks instantly.",
     "",
     "https://github.com/arish-jamal/CineMatch-",
   ],
   [
-    "AeroSense",
-    "Build · Prototype",
-    "Real-time sensing and analytics build. Details coming soon.",
+    "Tube-to-Textbook",
+    "TypeScript · React · Vite · HTML",
+    "Transforms passive video watching into an active learning experience with structured study output.",
     "",
+    "https://github.com/arish-jamal/Tube-to-Textbook",
+  ],
+  [
+    "AeroSense",
+    "Python · Jupyter Notebook · HTML",
+    "AQI Predictor for NCR — machine-learning air quality forecasting and data exploration build.",
+    "",
+    "https://github.com/arish-jamal/AeroSense",
+  ],
+  [
+    "SafeMind",
+    "TypeScript · HTML · CSS",
+    "AI-powered personal safety and mental wellness companion bridging emotional check-ins with immediate support.",
+    "",
+    "https://github.com/arish-jamal/Safe-Mind",
   ],
   [
     "UrbanReality",
-    "Team Build · Prototype",
-    "Urban tech prototype built collaboratively. Architecture and contribution breakdown coming soon.",
+    "JavaScript · Python · TypeScript · CSS",
+    "Full-stack urban tech prototype combining an interactive web interface, Python backend logic, and notebooks.",
     "",
+    "https://github.com/arish-jamal/urbanReality",
   ],
   [
     "Forecaster",
@@ -109,21 +132,17 @@ PU.WORK = [
     "Personal finance app for income, expenses, budgets and transaction history, with saved data.",
     "",
   ],
-  [
-    "SafeMind",
-    "In-progress concept · AI/ML",
-    "AI-assisted emotion and stress analysis. A concept, not a finished product.",
-    "",
-  ],
 ];
 
 PU.BADGE = {
+  "Pixel Universe": "Live · GitHub",
   CineMatch: "On GitHub",
-  AeroSense: "Details soon",
-  UrbanReality: "Prototype",
+  "Tube-to-Textbook": "On GitHub",
+  AeroSense: "On GitHub",
+  SafeMind: "On GitHub",
+  UrbanReality: "On GitHub",
   Forecaster: "Project",
   FinAxis: "Project",
-  SafeMind: "Concept",
 };
 
 PU.OFFER = [

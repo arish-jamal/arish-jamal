@@ -98,7 +98,21 @@ PU.portfolio = (() => {
     const R = (a, b, w, h, c) => PU.R(x, a, b, w, h, c);
     R(0, 0, 80, 28, "#12163a");
     for (let i = 0; i < 18; i++) R((i * 37) % 80, (i * 11) % 14, 1, 1, "#cfd6ff");
-    if (t === "CineMatch") {
+    if (t === "Pixel Universe") {
+      for (let i = 0; i < 8; i++) {
+        const h = 10 + ((i * 5) % 14);
+        R(4 + i * 9, 28 - h, 7, h, i % 2 ? "#25295a" : "#1b1e48");
+        R(4 + i * 9, 28 - h, 7, 1, i % 3 === 0 ? "#00f5d4" : i % 2 ? "#ff2a85" : "#9d4edd");
+      }
+      R(38, 6, 4, 4, "#ffc857");
+    } else if (t === "Tube-to-Textbook") {
+      R(10, 6, 26, 16, "#ff2a85");
+      R(20, 10, 8, 8, "#eef1ff");
+      R(42, 13, 6, 2, "#00f5d4");
+      R(52, 6, 18, 16, "#2b2f55");
+      R(55, 10, 12, 2, "#8ff0df");
+      R(55, 15, 10, 2, "#ffc857");
+    } else if (t === "CineMatch") {
       R(8, 8, 40, 16, "#2b2f55");
       for (let i = 10; i < 46; i += 8) {
         R(i, 9, 4, 2, "#fff");
@@ -134,15 +148,29 @@ PU.portfolio = (() => {
     return cv.toDataURL();
   };
 
+  /* Reusable high-contrast CTA box for freelance / collaboration */
+  const buildForYouCTA = () => `
+    <div class="build-cta">
+      <h3>Want me to build something for you?</h3>
+      <p>Need a website, interactive UI, AI/ML prototype, or custom tool? Send the idea — I prototype fast and ship working demos.</p>
+      <div class="build-cta-btns">
+        <button type="button" class="primary" data-hire="1">Contact me ↗</button>
+        <a class="btn-link" href="mailto:${PU.esc(PU.CONFIG.EMAIL)}">Email ↗</a>
+        <a class="btn-link" href="${PU.LINKS.LinkedIn}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  `;
+
   const PAGES = {
     About: () =>
-      `<h2>${PU.esc(PU.CONFIG.REAL_NAME)}</h2><p><b>${PU.esc(PU.CONFIG.CAMPUS)} · ${PU.esc(PU.CONFIG.NOW)}</b></p><p>${PU.CONFIG.PITCH}</p><p><i>“${PU.quote()}”</i></p>`,
+      `<h2>${PU.esc(PU.CONFIG.REAL_NAME)}</h2><p><b>${PU.esc(PU.CONFIG.CAMPUS)} · ${PU.esc(PU.CONFIG.NOW)}</b></p><p>${PU.CONFIG.PITCH}</p><p><i>“${PU.quote()}”</i></p>` +
+      buildForYouCTA(),
     Offer: () =>
       `<h2>What I can do for you</h2>` +
       PU.OFFER.map(([t, d]) => card(t, `<p>${d}</p>`)).join("") +
-      `<button class="primary" data-hire="1">Hire me ↗</button>`,
+      buildForYouCTA(),
     Work: () =>
-      `<h2>Projects</h2><p>Scroll the timeline. Tap a card to expand it.</p><div class="rail">` +
+      `<h2>Projects</h2><p>Real builds from <a href="https://github.com/${PU.CONFIG.GH_USER}" target="_blank" rel="noopener noreferrer">github.com/${PU.CONFIG.GH_USER} ↗</a>. Tap any card to expand.</p><div class="rail">` +
       PU.allProjects()
         .map(
           ([t, k, d, r, u], i) => `
@@ -159,12 +187,14 @@ PU.portfolio = (() => {
           </article>`
         )
         .join("") +
-      `</div>`,
+      `</div>` +
+      buildForYouCTA(),
     Skills: () =>
       `<h2>Skills & Stack</h2>` +
       Object.entries(PU.SKILLS)
         .map(([k, v]) => card(k, `<p>${v}</p>`))
-        .join(""),
+        .join("") +
+      buildForYouCTA(),
     Certificates: () => `<h2>Certificates</h2>${certificatesHTML()}`,
     Resume: () =>
       `<h2>Resume</h2>` +
@@ -173,12 +203,12 @@ PU.portfolio = (() => {
         PU.LINKS.Resume
           ? `<p><a href="${PU.LINKS.Resume}" target="_blank" rel="noopener noreferrer">Open Resume ↗</a></p>`
           : `<p class="dim">PDF coming soon. Until then, ask for a live build!</p>`
-      ),
+      ) +
+      buildForYouCTA(),
     Links: () =>
       `<h2>Comms</h2>` +
       linksHTML() +
-      `<p class="comms-cta">Building something interesting or hiring? Write to me.</p>` +
-      `<div style="text-align:center"><button class="primary" data-hire="1">Hire me ↗</button></div>`,
+      buildForYouCTA(),
   };
 
   const TABS = ["About", "Offer", "Work", "Skills", "Certificates", "Resume", "Links"];
@@ -226,9 +256,10 @@ PU.portfolio = (() => {
             <div class="dossier-row status-row"><span>Status</span><b class="status-text">● ${PU.esc(PU.CONFIG.STATUS)}</b></div>
           </div>
           <div class="player-footer-cta">
-            <button type="button" class="primary" data-hire="1">Hire me ↗</button>
+            <button type="button" class="primary" data-hire="1">Build with me ↗</button>
             <button type="button" id="go-comms" class="ghost">Links ↗</button>
           </div>
+          ${buildForYouCTA()}
         </div>
         <div id="cert-pane" hidden>
           ${certificatesHTML()}
