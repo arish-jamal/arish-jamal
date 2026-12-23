@@ -53,7 +53,7 @@ status: <b>● Looking for opportunities</b> (internships / freelance)
 <summary><b><code>&gt;_</code> builds &amp; certs</b></summary>
 <br>
 <a href="https://github.com/arish-jamal/arish-jamal"><b>Pixel Universe ↗</b></a> ·
-<a href="https://github.com/arish-jamal/CineMatch-"><b>CineMatch ↗</b></a> ·
+<a href="[https://github.com/arish-jamal/CineMatch-](https://cinematch-eta-eight.vercel.app)"><b>CineMatch ↗</b></a> ·
 <a href="https://github.com/arish-jamal/Tube-to-Textbook"><b>Tube-to-Textbook ↗</b></a> ·
 <a href="https://github.com/arish-jamal/AeroSense"><b>AeroSense ↗</b></a> ·
 <a href="https://github.com/arish-jamal/Safe-Mind"><b>SafeMind ↗</b></a> ·
