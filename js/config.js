@@ -7,12 +7,21 @@ window.PU = window.PU || {};
 PU.CONFIG = {
   GH_USER: "arish-jamal",
   DISCORD_HANDLE: "ar1shjamal",
+  PLAYER_NAME: "ar1sh",
+  REAL_NAME: "Arish Jamal",
+  EMAIL: "ar1shjamal@gmail.com",
+  NOW: "Currently studying & building",
+  CAMPUS: "B.Tech CSE (AI/ML)",
   MUSIC_URL: "", // Optional: paste an MP3 URL here to replace the built-in synth
   GEMINI_MODEL: "gemini-3.1-flash-lite-image",
-  STATUS: "OPEN TO INTERNSHIPS / FREELANCE",
+  STATUS: "Looking for opportunities",
   PITCH:
     "No corporate experience yet. Also no stale habits. I prototype fast, show the build instead of the buzzwords, and I’m hungry to ship.",
 };
+
+/* Certificates & events — add entries here anytime:
+   { title: "Certificate Name", issuer: "Organization", date: "2026", url: "https://..." } */
+PU.CERTIFICATES = [];
 
 /* App profile links: clicking opens the profile directly with app name + ↗ */
 PU.APP_LINKS = [
@@ -147,6 +156,18 @@ PU.QUOTES = [
   "Start before you feel ready.",
   "Miss the shot, keep the form, shoot again.",
   "Ship the prototype, then iterate twice as fast.",
+];
+
+/* Curated 7-day Spotify Daily Rotation (real verified Spotify track IDs).
+   Visitors can also paste any Spotify track, album, or playlist URL! */
+PU.SPOTIFY_TRACKS = [
+  { id: "0U0ldCRmgCqhVvD6ksG63j", type: "track", title: "Nightcall", artist: "Kavinsky", vibe: "Synthwave" },
+  { id: "2LD2gT7gwAurzdQDQtILds", type: "track", title: "Veridis Quo", artist: "Daft Punk", vibe: "Late-night code" },
+  { id: "1eyzqe2QqGZUmfcPZtrIyt", type: "track", title: "Midnight City", artist: "M83", vibe: "Neon drive" },
+  { id: "0VjIjW4GlUZAMYd2vXMi3b", type: "track", title: "Blinding Lights", artist: "The Weeknd", vibe: "High energy" },
+  { id: "6K4t3147ZDHCPAfEU1ZAID", type: "track", title: "The Less I Know The Better", artist: "Tame Impala", vibe: "Groove" },
+  { id: "2MMUGOqJXwSWEY9yGYl8D2", type: "track", title: "Resonance", artist: "HOME", vibe: "Chillwave" },
+  { id: "4sUTagdmyuyAxd7RvbygpQ", type: "track", title: "Aruarian Dance", artist: "Nujabes", vibe: "Lo-fi focus" },
 ];
 
 PU.SKINS = {

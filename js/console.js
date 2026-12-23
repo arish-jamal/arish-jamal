@@ -14,7 +14,7 @@ PU.console = (() => {
 
   const COMMANDS = [
     "help", "generate", "build", "draw", "studio", "pattern", "innovate", "idea",
-    "projects", "skills", "links", "hire", "whoami", "stats", "music", "tp", "clear",
+    "spotify", "projects", "skills", "links", "hire", "whoami", "stats", "music", "tp", "clear",
   ];
 
   const log = (html, cls = "") => {
@@ -263,6 +263,7 @@ PU.console = (() => {
         `· <b style="color:#00f5d4">draw</b> / <b style="color:#00f5d4">studio</b> — open interactive 16×16 Pixel Art Studio<br>` +
         `· <b style="color:#00f5d4">pattern &lt;wave|matrix|city|starfield|circuit&gt;</b> — live neon art<br>` +
         `· <b style="color:#00f5d4">innovate [domain]</b> / <b style="color:#00f5d4">idea</b> — forge a build blueprint<br>` +
+        `· <b style="color:#1db954">spotify [next|prev|shuffle|daily|&lt;url&gt;]</b> — daily Spotify jukebox<br>` +
         `<b>Explore &amp; Info:</b><br>` +
         `· projects · skills · links · hire · whoami · stats · music · tp &lt;place&gt; · clear`
       );
@@ -325,6 +326,40 @@ PU.console = (() => {
     } else if (c === "music") {
       const on = PU.audio.toggleMusic();
       log(`Music ${on ? "ON ♪" : "OFF"}`);
+    } else if (c === "spotify") {
+      const sub = arg.toLowerCase();
+      if (!arg) {
+        PU.spotify.open();
+        const cur = PU.spotify.getCurrent();
+        log(`♫ Opened Spotify Jukebox — <b>${PU.esc(cur.title || "Custom link")}</b>${cur.artist ? " — " + PU.esc(cur.artist) : ""}`);
+      } else if (sub === "next") {
+        const t = PU.spotify.stepTrack(1);
+        PU.spotify.open();
+        if (t) log(`♫ Now showing: <b>${PU.esc(t.title)}</b> — ${PU.esc(t.artist)}`);
+      } else if (sub === "prev") {
+        const t = PU.spotify.stepTrack(-1);
+        PU.spotify.open();
+        if (t) log(`♫ Now showing: <b>${PU.esc(t.title)}</b> — ${PU.esc(t.artist)}`);
+      } else if (sub === "shuffle") {
+        const t = PU.spotify.shuffle();
+        PU.spotify.open();
+        if (t) log(`🔀 Shuffled to: <b>${PU.esc(t.title)}</b> — ${PU.esc(t.artist)}`);
+      } else if (sub === "daily" || sub === "reset") {
+        const t = PU.spotify.resetToDaily();
+        PU.spotify.open();
+        if (t) log(`📅 Today's track: <b>${PU.esc(t.title)}</b> — ${PU.esc(t.artist)}`);
+      } else if (sub === "close") {
+        PU.spotify.close();
+        log("Closed Spotify Jukebox.");
+      } else {
+        const res = PU.spotify.setCustomUrl(arg);
+        if (res.ok) {
+          PU.spotify.open();
+          log(`♫ Loaded custom Spotify ${res.item.type}!`);
+        } else {
+          log(`<span style="color:#ff2a85">${PU.esc(res.error)}</span>`);
+        }
+      }
     } else if (c === "tp") {
       const target = ["plaza", "court", "lab"].includes(arg.toLowerCase())
         ? arg.toLowerCase()

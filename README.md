@@ -107,6 +107,7 @@
 ## ✨ What's Inside
 
 - **Right-Side Floating Dock** — sleek vertical toolbar (`Menu`, `Build Console`, `Music` with animated equalizer, `Map`, `Settings`) so the center viewport stays clean and immersive.
+- **Spotify Daily Jukebox (`♫`)** — curated 7-day rotation that switches automatically every day (official Spotify Embed, zero API keys/OAuth needed). Visitors can click `Prev`/`Next`/`Shuffle`/`Daily`, paste **any** Spotify track/album/playlist URL or URI (saved in `localStorage`), or control it via `spotify` in the console.
 - **Creative Build Console (`~`)** — run **`generate <prompt>`** for AI art (with `Standard` vs `16-bit Pixel Art` toggle, loading animation, Download PNG, Copy Prompt, Save to Gallery, and Mount to Lab), build offline pixel art with `build`, draw in the 16×16 `studio`, run live generative neon `pattern`s, or forge MVP blueprints with `innovate`.
 - **Upgraded Innovation Lab** — live wall-mounted Build Board, Smart Builder (25+ keywords & seeded scenes), interactive Pixel Studio, Idea Forge, persistent Build Gallery, and categorized Toolbox PC.
 - **Direct App Profile Links** — crisp icon cards with app names and `↗` arrows across Portfolio, Hire Me, Console, and the expanded 5-kiosk **Link Hub** building (`Email`, `GitHub`, `LinkedIn`, `Instagram`, `Discord`).
@@ -165,6 +166,7 @@ ar1shjamal/
 │   ├── config.js               # Links, projects, skills, quotes, layout config
 │   ├── state.js                # localStorage save, achievements, gallery, GitHub sync
 │   ├── audio.js                # Web Audio lo-fi arpeggio synth & SFX
+│   ├── spotify.js              # Spotify Daily Jukebox (auto-rotates daily + custom URL)
 │   ├── assets.js               # Sprite & portrait loader + canvas helpers
 │   ├── ai-art.js               # Frontend AI Art client (backend call + demo fallback)
 │   ├── art-engine.js           # Procedural builder, Pixel Studio & neon patterns

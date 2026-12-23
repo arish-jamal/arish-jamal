@@ -1,37 +1,40 @@
 /* ==========================================================================
-   Pixel Universe — Portfolio Side Drawer, App Links (with ↗), Portrait FX
-   Studio & Projects Timeline
+   Pixel Universe — Portfolio Side Drawer, Retro Player Card, Certificates,
+   Comms Table (App Names + ↗) & Projects Timeline
    ========================================================================== */
 window.PU = window.PU || {};
 
 PU.portfolio = (() => {
+  /* Streamlined FX presets (compact, crisp, zero clutter) */
   const FX = {
-    pix: "Pixelated",
-    gb: "Game Boy",
+    pix: "Pixel",
+    duo: "Cyber",
     crt: "CRT",
-    cam: "Digicam",
-    duo: "Cyberpunk",
     noir: "Noir",
   };
   const F = { sat: 100, con: 100, bri: 100, px: 8, on: {} };
 
-  /* Crisp app-name link cards with brand icon + handle + up-right ↗ arrow */
+  /* Classic game-UI Comms / Friends table (app names + handle + ↗) */
   const linksHTML = () =>
-    `<div class="links">` +
-    PU.APP_LINKS.map(
-      (item) => `
-      <a class="app-link" href="${item.url}" target="_blank" rel="noopener noreferrer"
-         style="--accent-color:${item.color}" ${item.copyOnClick ? 'data-copy="1"' : ""}>
-        <span class="app-left">
-          <span class="app-icon">${item.icon}</span>
-          <span class="app-meta">
-            <span class="app-name">${item.app}</span>
-            <span class="app-sub">${item.handle}</span>
-          </span>
-        </span>
-        <span class="app-arrow" aria-hidden="true">↗</span>
-      </a>`
-    ).join("") +
+    `<div class="comms-panel">` +
+      `<div class="comms-head">` +
+        `<img class="comms-avatar" src="assets/portrait.jpg" alt="${PU.esc(PU.CONFIG.PLAYER_NAME)}">` +
+        `<div class="comms-id">` +
+          `<b>${PU.esc(PU.CONFIG.PLAYER_NAME)}</b>` +
+          `<span class="comms-status">● Online, ${PU.esc(PU.CONFIG.STATUS.toLowerCase())}</span>` +
+        `</div>` +
+      `</div>` +
+      `<div class="comms-table">` +
+        PU.APP_LINKS.map(
+          (item) => `
+          <a class="comms-row" href="${item.url}" target="_blank" rel="noopener noreferrer"
+             style="--accent-color:${item.color}" ${item.copyOnClick ? 'data-copy="1"' : ""}>
+            <span class="comms-app"><span class="comms-icon">${item.icon}</span>${item.app}</span>
+            <span class="comms-handle">${PU.esc(item.handle)}</span>
+            <span class="comms-arrow" aria-hidden="true">↗</span>
+          </a>`
+        ).join("") +
+      `</div>` +
     `</div>`;
 
   const copyDiscord = () => {
@@ -50,6 +53,45 @@ PU.portfolio = (() => {
       : "";
 
   const card = (title, body) => `<div class="card"><h3>${title}</h3>${body}</div>`;
+
+  const certificatesHTML = () => {
+    const certs = PU.CERTIFICATES || [];
+    if (!certs.length) {
+      return (
+        `<div class="cert-empty">` +
+          `<div class="cert-badge-icon" aria-hidden="true">📜</div>` +
+          `<h3>Certificates</h3>` +
+          `<p class="dim">Details coming soon — certificates will be listed here once added.</p>` +
+          `<div class="cert-slots">` +
+            `<div class="cert-slot"><span>01</span><span>Pending upload…</span></div>` +
+            `<div class="cert-slot"><span>02</span><span>Pending upload…</span></div>` +
+            `<div class="cert-slot"><span>03</span><span>Pending upload…</span></div>` +
+          `</div>` +
+        `</div>`
+      );
+    }
+    return (
+      `<div class="cert-list">` +
+      certs
+        .map(
+          (c, i) => `
+          <div class="cert-card">
+            <div class="cert-meta">
+              <small>${String(i + 1).padStart(2, "0")} · ${PU.esc(c.date || "")}</small>
+              <h3>${PU.esc(c.title)}</h3>
+              <p class="dim">${PU.esc(c.issuer || "")}</p>
+            </div>
+            ${
+              c.url
+                ? `<a class="btn-link" href="${c.url}" target="_blank" rel="noopener noreferrer">Verify ↗</a>`
+                : ""
+            }
+          </div>`
+        )
+        .join("") +
+      `</div>`
+    );
+  };
 
   const banner = (t) => {
     const [cv, x] = PU.mk(80, 28);
@@ -94,7 +136,7 @@ PU.portfolio = (() => {
 
   const PAGES = {
     About: () =>
-      `<h2>Arish Jamal</h2><p><b>B.Tech CSE (AI/ML) student.</b></p><p>${PU.CONFIG.PITCH}</p><p><i>“${PU.quote()}”</i></p>`,
+      `<h2>${PU.esc(PU.CONFIG.REAL_NAME)}</h2><p><b>${PU.esc(PU.CONFIG.CAMPUS)} · ${PU.esc(PU.CONFIG.NOW)}</b></p><p>${PU.CONFIG.PITCH}</p><p><i>“${PU.quote()}”</i></p>`,
     Offer: () =>
       `<h2>What I can do for you</h2>` +
       PU.OFFER.map(([t, d]) => card(t, `<p>${d}</p>`)).join("") +
@@ -123,9 +165,7 @@ PU.portfolio = (() => {
       Object.entries(PU.SKILLS)
         .map(([k, v]) => card(k, `<p>${v}</p>`))
         .join(""),
-    Education: () =>
-      `<h2>Education</h2>` +
-      card("B.Tech CSE (AI/ML)", "<p>Currently studying and shipping interactive builds.</p>"),
+    Certificates: () => `<h2>Certificates</h2>${certificatesHTML()}`,
     Resume: () =>
       `<h2>Resume</h2>` +
       card(
@@ -135,55 +175,91 @@ PU.portfolio = (() => {
           : `<p class="dim">PDF coming soon. Until then, ask for a live build!</p>`
       ),
     Links: () =>
-      `<h2>Comms</h2><p>Hiring or building something cool? Open any profile directly.</p>` +
+      `<h2>Comms</h2>` +
       linksHTML() +
-      `<div style="text-align:center"><button class="primary" data-hire="1">Hire me</button></div>`,
+      `<p class="comms-cta">Building something interesting or hiring? Write to me.</p>` +
+      `<div style="text-align:center"><button class="primary" data-hire="1">Hire me ↗</button></div>`,
   };
 
-  const TABS = ["About", "Offer", "Work", "Skills", "Education", "Resume", "Links"];
-  const LABEL = { About: "Card", Offer: "For you" };
+  const TABS = ["About", "Offer", "Work", "Skills", "Certificates", "Resume", "Links"];
+  const LABEL = { About: "Card", Offer: "For you", Certificates: "Certs" };
 
+  /* Compact retro bevelled Player Card with folder tabs (ar1sh | Certificates) */
   const cardHTML = () => `
-    <canvas id="pc" width="360" height="480" aria-label="Portrait of Arish Jamal"></canvas>
-    ${[
-      "sat:Saturation:0:200",
-      "con:Contrast:50:160",
-      "bri:Brightness:50:160",
-      "px:Pixel size:3:20",
-    ]
-      .map((q) => {
-        const [k, n, a, b] = q.split(":");
-        return `<label id="l${k}">${n}<input type="range" data-f="${k}" min="${a}" max="${b}"></label>`;
-      })
-      .join("")}
-    <div class="chips"><button id="auto">Auto</button><button id="rst">Reset</button></div>
-    <div class="chips">${Object.entries(FX)
-      .map(([k, n]) => `<button data-fx="${k}">${n}</button>`)
-      .join("")}</div>
-    <div class="status-wrap"><span class="status">● ${PU.CONFIG.STATUS}</span></div>
-    <div class="chips">
-      <button id="tp1" class="on">Profile</button>
-      <button id="tp2">Featured Builds</button>
+    <div class="player-win">
+      <div class="win-titlebar">
+        <span>Player</span>
+        <span class="win-status-dot" title="${PU.esc(PU.CONFIG.STATUS)}">●</span>
+      </div>
+      <div class="folder-tabs" role="tablist">
+        <button type="button" id="tp1" role="tab" aria-selected="true" class="folder-tab on">${PU.esc(PU.CONFIG.PLAYER_NAME)}</button>
+        <button type="button" id="tp2" role="tab" aria-selected="false" class="folder-tab">Certificates</button>
+      </div>
+      <div class="folder-body">
+        <div id="player-pane">
+          <div class="player-top">
+            <canvas id="pc" width="288" height="288" aria-label="Portrait of ${PU.esc(PU.CONFIG.REAL_NAME)}"></canvas>
+          </div>
+          <div class="fx-row">
+            <div class="chips fx-chips">
+              ${Object.entries(FX)
+                .map(([k, n]) => `<button type="button" data-fx="${k}">${n}</button>`)
+                .join("")}
+            </div>
+            <div class="fx-sliders">
+              <label><span>Color</span><input type="range" data-f="sat" min="0" max="200"></label>
+              <label><span>Contrast</span><input type="range" data-f="con" min="50" max="160"></label>
+              <label><span>Bright</span><input type="range" data-f="bri" min="60" max="150"></label>
+              <label id="lpx"><span>Pixel</span><input type="range" data-f="px" min="3" max="18"></label>
+            </div>
+            <div class="fx-mini-actions">
+              <button type="button" id="auto">Auto</button>
+              <button type="button" id="rst" class="ghost">Reset</button>
+            </div>
+          </div>
+          <div class="dossier">
+            <div class="dossier-row"><span>Player name</span><b>${PU.esc(PU.CONFIG.PLAYER_NAME)}</b></div>
+            <div class="dossier-row"><span>Real name</span><b>${PU.esc(PU.CONFIG.REAL_NAME)}</b></div>
+            <div class="dossier-row"><span>Now</span><b>${PU.esc(PU.CONFIG.NOW)}</b></div>
+            <div class="dossier-row"><span>Campus</span><b>${PU.esc(PU.CONFIG.CAMPUS)}</b></div>
+            <div class="dossier-row"><span>Email</span><a href="mailto:${PU.esc(PU.CONFIG.EMAIL)}">${PU.esc(PU.CONFIG.EMAIL)} ↗</a></div>
+            <div class="dossier-row status-row"><span>Status</span><b class="status-text">● ${PU.esc(PU.CONFIG.STATUS)}</b></div>
+          </div>
+          <div class="player-footer-cta">
+            <button type="button" class="primary" data-hire="1">Hire me ↗</button>
+            <button type="button" id="go-comms" class="ghost">Links ↗</button>
+          </div>
+        </div>
+        <div id="cert-pane" hidden>
+          ${certificatesHTML()}
+        </div>
+      </div>
     </div>
-    <div id="sub"></div>
   `;
 
+  /* Square center-cropped portrait renderer */
   const paintPortrait = () => {
     const cv = PU.$("pc");
     if (!cv || !PU.PHOTO_IMG.complete || !PU.PHOTO_IMG.naturalWidth) return;
     const k = cv.getContext("2d");
-    const W = 360, H = 480;
+    const W = 288, H = 288;
     const s = F.on.pix ? F.px : 1;
     const w = Math.ceil(W / s), h = Math.ceil(H / s);
     const [t, q] = PU.mk(w, h);
-    q.drawImage(PU.PHOTO_IMG, 0, 0, w, h);
+
+    // Center-crop source image to square aspect ratio
+    const iw = PU.PHOTO_IMG.naturalWidth;
+    const ih = PU.PHOTO_IMG.naturalHeight;
+    const side = Math.min(iw, ih);
+    const sx = (iw - side) / 2;
+    const sy = (ih - side) * 0.25; // favor upper/face region slightly
+    q.drawImage(PU.PHOTO_IMG, sx, sy, side, side, 0, 0, w, h);
 
     try {
       const im = q.getImageData(0, 0, w, h);
       const d = im.data;
       const sa = F.sat / 100, co = F.con / 100, br = F.bri / 100;
       for (let i = 0; i < d.length; i += 4) {
-        const x = (i / 4) % w, y = Math.floor(i / 4 / w);
         let r = d[i], g2 = d[i + 1], b = d[i + 2];
         let l = 0.3 * r + 0.59 * g2 + 0.11 * b;
         [r, g2, b] = [r, g2, b].map((v) => ((l + (v - l) * sa) * br - 128) * co + 128);
@@ -196,18 +272,6 @@ PU.portfolio = (() => {
           g2 = 30 + 200 * m - 190 * n;
           b = 60 + 195 * m - 145 * n;
         }
-        if (F.on.gb) {
-          [r, g2, b] = [
-            [15, 56, 15], [48, 98, 48], [139, 172, 15], [155, 188, 15],
-          ][Math.min(3, Math.floor(l / 64))];
-        }
-        if (F.on.cam) {
-          const n = (Math.random() - 0.5) * 42;
-          const v = 1 - 0.55 * Math.pow(Math.hypot(x / w - 0.5, y / h - 0.5) * 1.4, 3);
-          r = (r * 1.08 + 14 + n) * v;
-          g2 = (g2 * 1.02 + 6 + n) * v;
-          b = (b * 0.86 + n) * v;
-        }
         d[i] = r; d[i + 1] = g2; d[i + 2] = b;
       }
       q.putImageData(im, 0, 0);
@@ -215,9 +279,8 @@ PU.portfolio = (() => {
       k.drawImage(t, 0, 0, W, H);
       cv.style.filter = "none";
     } catch (_) {
-      // Safe fallback when opened directly via file:// without HTTP server
       k.clearRect(0, 0, W, H);
-      k.drawImage(PU.PHOTO_IMG, 0, 0, W, H);
+      k.drawImage(PU.PHOTO_IMG, sx, sy, side, side, 0, 0, W, H);
       cv.style.filter = `saturate(${F.sat}%) contrast(${F.con}%) brightness(${F.bri}%)${F.on.noir ? " grayscale(1)" : ""}`;
     }
 
@@ -258,20 +321,27 @@ PU.portfolio = (() => {
       Object.assign(F, { sat: 112, con: 114, bri: 106 });
       sync();
     };
-    const sub = (n) => {
-      PU.$("tp1").classList.toggle("on", n === 1);
-      PU.$("tp2").classList.toggle("on", n === 2);
-      PU.$("sub").innerHTML =
-        n === 1
-          ? PAGES.About()
-          : PU.allProjects()
-              .slice(0, 3)
-              .map(([t, k, d, r, u]) => card(t, `<small>${k}</small><p>${d}</p>${ghLink(u)}`))
-              .join("");
+    PU.$("go-comms")?.addEventListener("click", () => {
+      PU.audio.click();
+      open("Links");
+    });
+
+    const switchTab = (n) => {
+      const p1 = PU.$("player-pane");
+      const p2 = PU.$("cert-pane");
+      const t1 = PU.$("tp1");
+      const t2 = PU.$("tp2");
+      t1.classList.toggle("on", n === 1);
+      t2.classList.toggle("on", n === 2);
+      t1.setAttribute("aria-selected", String(n === 1));
+      t2.setAttribute("aria-selected", String(n === 2));
+      p1.hidden = n !== 1;
+      p2.hidden = n !== 2;
+      PU.audio.click();
     };
-    PU.$("tp1").onclick = () => sub(1);
-    PU.$("tp2").onclick = () => sub(2);
-    sub(1);
+    PU.$("tp1").onclick = () => switchTab(1);
+    PU.$("tp2").onclick = () => switchTab(2);
+
     sync();
     if (!PU.PHOTO_IMG.complete) PU.PHOTO_IMG.addEventListener("load", paintPortrait, { once: true });
   };
@@ -287,7 +357,7 @@ PU.portfolio = (() => {
     site.hidden = false;
     site.innerHTML =
       `<nav></nav><main>${tab === "About" ? cardHTML() : PAGES[tab]()}` +
-      `<footer>© 2026 Arish Jamal<br>Client-side pixel world · No accounts or tracking.<br>HTML · CSS · JavaScript · Python · SVG</footer></main>`;
+      `<footer>© 2026 ${PU.esc(PU.CONFIG.REAL_NAME)}<br>Client-side pixel world · No accounts or tracking.<br>HTML · CSS · JavaScript · Python · SVG</footer></main>`;
 
     const nav = site.firstChild;
     for (const t of [...TABS, PU.S.choice === "world" ? "✕ Close" : "🌍 Explore"]) {
@@ -326,7 +396,7 @@ PU.portfolio = (() => {
 
   const openHire = () => {
     PU.ui.panel(
-      `<h2>Hire me</h2><p>${PU.CONFIG.PITCH}</p><div class="status-wrap"><span class="status">● ${PU.CONFIG.STATUS}</span></div>${linksHTML()}`
+      `<h2>Hire me</h2><p>${PU.CONFIG.PITCH}</p><div class="status-wrap"><span class="status">● ${PU.esc(PU.CONFIG.STATUS)}</span></div>${linksHTML()}`
     );
   };
 

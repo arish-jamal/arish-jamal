@@ -395,7 +395,8 @@
         return;
       }
       if (e.key === "Escape") {
-        if (!PU.$("site").hidden && PU.S.choice !== "world") PU.ui.enterWorld();
+        if (!PU.$("spotify-drawer").hidden && !PU.world.isModal()) PU.spotify.close();
+        else if (!PU.$("site").hidden && PU.S.choice !== "world") PU.ui.enterWorld();
         else PU.ui.close();
         return;
       }
@@ -437,6 +438,7 @@
     });
 
     PU.console.wire();
+    PU.spotify.wire();
   };
 
   window.addEventListener("load", async () => {
