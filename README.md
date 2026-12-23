@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://arish-jamal.github.io/ar1shjamal/" target="_blank">
+<a href="https://ar1shjamal.vercel.app/" target="_blank">
   <img src="assets/readme/arish-character.svg" alt="Animated pixel character of Arish Jamal — Click to launch Pixel Universe!" width="820">
 </a>
 
