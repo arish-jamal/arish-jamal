@@ -108,9 +108,17 @@ PU.spotify = (() => {
     const vibeText = item.vibe || (item.mode === "custom" ? "Saved in your browser" : "Auto-rotates daily");
 
     const iframe = drawer.querySelector("iframe");
-    const targetSrc = embedUrl(item);
-    if (iframe && iframe.getAttribute("src") !== targetSrc) {
-      iframe.setAttribute("src", targetSrc);
+    const consentBox = drawer.querySelector("[data-sp-consent]");
+    const hasConsent = Boolean(PU.S.spotifyConsent);
+    if (consentBox) consentBox.hidden = hasConsent;
+    if (iframe) {
+      iframe.hidden = !hasConsent;
+      if (hasConsent) {
+        const targetSrc = embedUrl(item);
+        if (iframe.getAttribute("src") !== targetSrc) iframe.setAttribute("src", targetSrc);
+      } else if (iframe.getAttribute("src")) {
+        iframe.setAttribute("src", "");
+      }
     }
 
     const badgeEl = drawer.querySelector("[data-sp-badge]");
@@ -226,6 +234,12 @@ PU.spotify = (() => {
       toggle();
     });
     drawer.querySelector("[data-sp-close]")?.addEventListener("click", close);
+    drawer.querySelector("[data-sp-enable]")?.addEventListener("click", () => {
+      PU.S.spotifyConsent = true;
+      PU.save();
+      render();
+      PU.toast("Spotify embed enabled");
+    });
     drawer.querySelector("[data-sp-prev]")?.addEventListener("click", () => stepTrack(-1));
     drawer.querySelector("[data-sp-next]")?.addEventListener("click", () => stepTrack(1));
     drawer.querySelector("[data-sp-shuffle]")?.addEventListener("click", shuffle);

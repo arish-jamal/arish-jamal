@@ -176,10 +176,10 @@ PU.innovation = (() => {
         .map(
           (g) => `
           <div class="gallery-item">
-            <img src="${g.dataUrl}" alt="${PU.esc(g.title)}">
+            <img src="${g.dataUrl}" alt="${PU.esc(g.title)}" referrerpolicy="no-referrer" loading="lazy">
             <small style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${PU.esc(g.title)}</small>
-            <button data-mount="${g.id}">Mount</button>
-            <button data-del="${g.id}" class="ghost">✕</button>
+            <button data-mount="${g.id}" aria-label="Mount ${PU.esc(g.title)} to Lab board">Mount</button>
+            <button data-del="${g.id}" class="ghost" aria-label="Delete ${PU.esc(g.title)}">✕</button>
           </div>`
         )
         .join("")}</div>`;
@@ -203,7 +203,7 @@ PU.innovation = (() => {
 
     // Default tab: Smart Build (offline procedural + optional Gemini AI)
     body.innerHTML = `
-      <input id="bp" maxlength="200" placeholder="Try: neon city moon rocket cat portal">
+      <input id="bp" aria-label="Pixel art prompt" maxlength="200" placeholder="Try: neon city moon rocket cat portal">
       <canvas id="art-preview" width="288" height="288"></canvas>
       <p><small id="note">${key ? "Gemini key saved locally (optional AI mode active)." : "Offline Smart Builder active — 25+ keywords & unique seeded scenes!"}</small></p>
       <div class="chips">
@@ -333,7 +333,7 @@ PU.innovation = (() => {
     PU.ui.panel(
       `
       <h3>Optional Gemini API Key</h3>
-      <input id="gk" type="password" autocomplete="off" placeholder="Paste API key">
+      <input id="gk" type="password" aria-label="Optional Gemini API key" autocomplete="off" placeholder="Paste API key">
       <p><small>Stored strictly in this browser’s localStorage and sent only to Google. Leave empty to use the built-in Smart Builder.</small></p>
       `,
       [

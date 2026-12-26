@@ -516,9 +516,9 @@ PU.art = (() => {
         </div>
         <div class="tool-row">
           <small style="align-self:center">Stamps:</small>
-          <button data-st="heart">♥</button>
-          <button data-st="robot">🤖</button>
-          <button data-st="rocket">🚀</button>
+          <button data-st="heart" aria-label="Heart stamp">♥</button>
+          <button data-st="robot" aria-label="Robot stamp">🤖</button>
+          <button data-st="rocket" aria-label="Rocket stamp">🚀</button>
         </div>
         <div class="tool-row">
           <button class="primary" data-act="mount">Mount to Lab Board</button>

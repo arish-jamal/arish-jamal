@@ -72,7 +72,7 @@ PU.ui = (() => {
     panel(
       `<b style="color:#3ee6c4;font-family:var(--font-mono);font-size:16px">ARISH-OS</b>` +
         `<div id="os"></div><div id="win">Tap an app, or type <b>help</b> below.</div>` +
-        `<input id="cmd" placeholder="> type a command" autocomplete="off" autocapitalize="off">`,
+        `<input id="cmd" aria-label="ARISH-OS command input" placeholder="> type a command" autocomplete="off" autocapitalize="off">`,
       [["Shut down", close]]
     );
     const w = PU.$("win");
@@ -257,6 +257,7 @@ PU.ui = (() => {
         ["Start screen", () => { delete PU.S.choice; PU.save(); welcome(); }],
         [PU.audio.isMusicOn() ? "Music off" : "Music on", () => { PU.audio.toggleMusic(); openSettings(); }],
         [PU.audio.isMuted() ? "Sound on" : "Mute all", () => { PU.audio.toggleMute(); openSettings(); }],
+        ["Legal & privacy", () => PU.portfolio.openLegal()],
         ["Reset save", () => { PU.resetSave(); close(); PU.toast("Save cleared"); }],
       ]
     );

@@ -14,7 +14,7 @@ PU.console = (() => {
 
   const COMMANDS = [
     "help", "generate", "build", "draw", "studio", "pattern", "innovate", "idea",
-    "spotify", "projects", "skills", "links", "hire", "whoami", "stats", "music", "tp", "clear",
+    "spotify", "projects", "skills", "links", "hire", "legal", "whoami", "stats", "music", "tp", "clear",
   ];
 
   const log = (html, cls = "") => {
@@ -132,7 +132,7 @@ PU.console = (() => {
             `</span>` +
           `</div>` +
           `<div class="ai-frame ${style === "pixel" ? "pixel-mode" : ""}">` +
-            `<img src="${PU.esc(result.imageUrl)}" alt="${PU.esc(prompt)}" loading="eager">` +
+            `<img src="${PU.esc(result.imageUrl)}" alt="${PU.esc(prompt)}" loading="eager" referrerpolicy="no-referrer">` +
           `</div>` +
           `<p class="ai-prompt-caption"><b>Prompt:</b> ${PU.esc(prompt)}` +
             (style === "pixel" ? `<br><small class="ai-suffix-note">Styled with: ${PU.esc(PU.aiArt.PIXEL_STYLE_SUFFIX.slice(2))}</small>` : "") +
@@ -265,7 +265,7 @@ PU.console = (() => {
         `· <b style="color:#00f5d4">innovate [domain]</b> / <b style="color:#00f5d4">idea</b> — forge a build blueprint<br>` +
         `· <b style="color:#1db954">spotify [next|prev|shuffle|daily|&lt;url&gt;]</b> — daily Spotify jukebox<br>` +
         `<b>Explore &amp; Info:</b><br>` +
-        `· projects · skills · links · hire · whoami · stats · music · tp &lt;place&gt; · clear`
+        `· projects · skills · links · hire · legal · whoami · stats · music · tp &lt;place&gt; · clear`
       );
     } else if (c === "build") {
       renderBuildInConsole(arg || "neon city moon rocket");
@@ -294,7 +294,7 @@ PU.console = (() => {
         PU.allProjects()
           .map(
             ([t, k, , , u]) =>
-              (u ? `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>` : `<b>${t}</b>`) +
+              (u ? `<a href="${u}" target="_blank" rel="noopener noreferrer">${t} ↗</a>` : `<b>${t}</b>`) +
               ` <small>${k}</small>`
           )
           .join("<br>")
@@ -313,6 +313,8 @@ PU.console = (() => {
           PU.portfolio.linksHTML() +
           `<button data-hire class="primary" style="font-size:12px;padding:6px 12px">Open Hire Me</button>`
       );
+    } else if (c === "legal") {
+      PU.portfolio.openLegal();
     } else if (c === "whoami") {
       log(
         `<b>Arish Jamal</b> — B.Tech CSE (AI/ML) student & builder.<br>` +

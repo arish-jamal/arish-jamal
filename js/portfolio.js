@@ -175,7 +175,7 @@ PU.portfolio = (() => {
         .map(
           ([t, k, d, r, u], i) => `
           <article class="proj" tabindex="0">
-            <img alt="" src="${banner(t)}">
+            <img alt="${PU.esc(t)} pixel art banner" src="${banner(t)}">
             <small>${String(i + 1).padStart(2, "0")} · ${PU.BADGE[t] || "GitHub"}</small>
             <h3>${t}</h3>
             <p class="tags">${k
@@ -377,6 +377,50 @@ PU.portfolio = (() => {
     if (!PU.PHOTO_IMG.complete) PU.PHOTO_IMG.addEventListener("load", paintPortrait, { once: true });
   };
 
+  /* Concise, honest Legal & Privacy Policy modal */
+  const openLegal = () => {
+    PU.ui.panel(
+      `<h2>Legal &amp; Privacy</h2>
+       <div class="legal-body">
+         <p class="legal-note">Plain-English summary for this personal portfolio. This is general transparency information, not formal legal advice. Last updated: December 2026.</p>
+
+         <h3>1. Who runs this site</h3>
+         <p><b>${PU.esc(PU.CONFIG.REAL_NAME)}</b> (<code>${PU.esc(PU.CONFIG.PLAYER_NAME)}</code>) — independent student developer, not a registered company. Contact: <a href="mailto:${PU.esc(PU.CONFIG.EMAIL)}">${PU.esc(PU.CONFIG.EMAIL)}</a>.</p>
+
+         <h3>2. Privacy &amp; data collected</h3>
+         <p>No accounts, no login, no server-side visitor database, and <b>zero analytics or ad trackers</b>. The site only stores what is needed in your browser’s <code>localStorage</code>: game coins, visited rooms, skin choice, synth volume, saved pixel builds, optional custom Spotify link/consent, and (only if you enter one) your own Gemini API key.</p>
+         <p>You can clear everything anytime via <b>Settings → Reset save</b> or your browser storage settings.</p>
+
+         <h3>3. Cookies &amp; third-party embeds</h3>
+         <p>This site sets <b>no first-party cookies</b>. Some optional features connect to third parties:</p>
+         <ul>
+           <li><b>Spotify Embed:</b> blocked until you click <i>Load Spotify Player</i>. Once enabled, <code>open.spotify.com</code> may set third-party cookies under Spotify’s privacy policy.</li>
+           <li><b>AI Art (<code>generate</code>):</b> sends your prompt text to the configured backend (or <code>image.pollinations.ai</code> in demo mode). Do not submit sensitive or personal information.</li>
+           <li><b>Google Fonts &amp; GitHub API:</b> loads display fonts and public repository metadata for <code>${PU.esc(PU.CONFIG.GH_USER)}</code>.</li>
+           <li><b>Hosting (Vercel):</b> Vercel may process standard technical request logs (such as IP address and user agent) to deliver the site securely.</li>
+         </ul>
+
+         <h3>4. Terms &amp; acceptable use</h3>
+         <p>Use this site respectfully. Do not use the AI image generator to create unlawful, abusive, infringing, or harmful content. External links lead to third-party sites governed by their own terms.</p>
+
+         <h3>5. Refunds &amp; freelance work</h3>
+         <p>Pixel Universe is free to use — no payments or purchases are processed on this site. Any paid freelance or custom project arranged via email has its own written scope, pricing, and refund terms.</p>
+
+         <h3>6. Copyright &amp; assets</h3>
+         <p>Original site code is licensed under the MIT License. Personal portrait photo is © ${PU.esc(PU.CONFIG.REAL_NAME)} (all rights reserved). Spotify album art and audio previews belong to their respective rights holders. AI-generated outputs are governed by the respective provider’s terms.</p>
+
+         <h3>7. Accessibility &amp; applicable laws</h3>
+         <p>Built with keyboard controls, descriptive labels, alt text, reduced-motion support, and high-contrast text. Designed with core privacy principles (including consent for third-party embeds and data minimization) relevant to visitors in India (DPDP Act) and globally (GDPR/ePrivacy). Found an accessibility issue or copyright concern? Email <a href="mailto:${PU.esc(PU.CONFIG.EMAIL)}">${PU.esc(PU.CONFIG.EMAIL)}</a>.</p>
+       </div>`,
+      [
+        ...(PU.S.spotifyConsent
+          ? [["Disable Spotify Embed", () => { PU.S.spotifyConsent = false; PU.save(); PU.spotify.render(); PU.toast("Spotify embed disabled"); openLegal(); }]]
+          : []),
+        ["Close", PU.ui.close],
+      ]
+    );
+  };
+
   const open = (tab = "About") => {
     if (!TABS.includes(tab)) tab = "About";
     PU.world.setModal(true);
@@ -387,8 +431,8 @@ PU.portfolio = (() => {
     const site = PU.$("site");
     site.hidden = false;
     site.innerHTML =
-      `<nav></nav><main>${tab === "About" ? cardHTML() : PAGES[tab]()}` +
-      `<footer>© 2026 ${PU.esc(PU.CONFIG.REAL_NAME)}<br>Client-side pixel world · No accounts or tracking.<br>HTML · CSS · JavaScript · Python · SVG</footer></main>`;
+      `<nav aria-label="Portfolio sections"></nav><main>${tab === "About" ? cardHTML() : PAGES[tab]()}` +
+      `<footer>© 2026 ${PU.esc(PU.CONFIG.REAL_NAME)} · <a href="#" data-legal="1">Legal &amp; privacy</a><br>Zero first-party cookies or ad tracking.<br>HTML · CSS · JavaScript · Python · SVG</footer></main>`;
 
     const nav = site.firstChild;
     for (const t of [...TABS, PU.S.choice === "world" ? "✕ Close" : "🌍 Explore"]) {
@@ -434,11 +478,16 @@ PU.portfolio = (() => {
   addEventListener("click", (e) => {
     if (e.target.closest("[data-copy]")) copyDiscord();
     if (e.target.closest("[data-hire]")) openHire();
+    if (e.target.closest("[data-legal]")) {
+      e.preventDefault();
+      openLegal();
+    }
   });
 
   return {
     open,
     openHire,
+    openLegal,
     linksHTML,
     ghLink,
     PAGES,

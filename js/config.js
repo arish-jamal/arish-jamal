@@ -147,9 +147,9 @@ PU.BADGE = {
 
 PU.OFFER = [
   ["01 / ML & AI Prototypes", "Python, scikit-learn, recommendation and forecasting builds."],
-  ["02 / Interactive Web & Game UI", "2D canvas, pixel studio, and RPG interfaces shipped on GitHub Pages."],
+  ["02 / Interactive Web & Game UI", "2D canvas, pixel studio, and RPG interfaces deployed on static or serverless hosts."],
   ["03 / Data & Scripting", "SQL, Python tooling, pipelines and quick internal utilities."],
-  ["04 / 48-Hour Proof-of-Work", "Give me a small scoped problem. I deliver a live prototype instead of resume fluff."],
+  ["04 / Scoped Prototype (Target ~48h)", "Share a small scoped problem and I’ll aim to build a live demo so you can judge the work directly."],
 ];
 
 PU.SKILLS = {

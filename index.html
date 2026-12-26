@@ -103,8 +103,11 @@
     <div id="out" aria-live="polite"></div>
     <div class="con-input-row">
       <span class="con-prompt">arish@lab:~$</span>
-      <input id="ci" placeholder="generate <prompt>, build <prompt>, draw, pattern, or help" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input id="ci" aria-label="Build console command input" placeholder="generate <prompt>, build <prompt>, draw, pattern, or help" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button id="con-send" class="con-send-btn" type="button" aria-label="Run command">↵</button>
+    </div>
+    <div class="con-privacy-note">
+      <small>AI prompts sent via <code>generate</code> go to the configured backend (or Pollinations AI demo). Don’t enter sensitive personal info.</small>
     </div>
   </section>
 
@@ -127,29 +130,37 @@
       <div class="sp-title" data-sp-title>Loading daily track…</div>
       <small class="sp-vibe" data-sp-vibe>Auto-rotates daily</small>
     </div>
-    <iframe
-      title="Spotify Embed Player"
-      class="sp-iframe"
-      src=""
-      height="152"
-      frameborder="0"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      loading="lazy"
-    ></iframe>
+    <div class="sp-embed-wrap">
+      <div class="sp-consent-gate" data-sp-consent>
+        <p><b>Third-party embed (Spotify)</b></p>
+        <small>Loading the player connects to <code>open.spotify.com</code>, which may set third-party cookies under Spotify’s privacy policy.</small>
+        <button type="button" data-sp-enable class="sp-load-btn">Load Spotify Player</button>
+      </div>
+      <iframe
+        title="Spotify Embed Player"
+        class="sp-iframe"
+        src=""
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        hidden
+      ></iframe>
+    </div>
     <div class="sp-controls">
-      <button type="button" data-sp-prev>◀ Prev</button>
-      <button type="button" data-sp-next>Next ▶</button>
-      <button type="button" data-sp-shuffle>Shuffle</button>
-      <button type="button" data-sp-daily class="sp-accent">Daily</button>
+      <button type="button" data-sp-prev aria-label="Previous Spotify track">◀ Prev</button>
+      <button type="button" data-sp-next aria-label="Next Spotify track">Next ▶</button>
+      <button type="button" data-sp-shuffle aria-label="Shuffle Spotify tracks">Shuffle</button>
+      <button type="button" data-sp-daily class="sp-accent" aria-label="Reset to daily Spotify track">Daily</button>
     </div>
     <div class="sp-vol-row">
-      <button type="button" data-sp-mute class="sp-mute-btn" aria-label="Mute or unmute volume" title="Toggle mute">🔊</button>
+      <button type="button" data-sp-mute class="sp-mute-btn" aria-label="Mute or unmute game synth volume" title="Toggle mute">🔊</button>
       <input type="range" data-sp-vol min="0" max="100" value="50" aria-label="Game synth volume">
       <span class="sp-vol-pct" data-sp-vol-pct>50%</span>
     </div>
     <small class="sp-vol-note">Adjusts game synth volume (Spotify embed uses system volume).</small>
     <div class="sp-custom-row">
-      <input type="text" data-sp-input placeholder="Paste any Spotify track/playlist link…" autocomplete="off" spellcheck="false">
+      <input type="text" data-sp-input aria-label="Custom Spotify track or playlist link" placeholder="Paste any Spotify track/playlist link…" autocomplete="off" spellcheck="false">
       <button type="button" data-sp-load class="sp-load-btn">Load</button>
     </div>
     <div class="sp-footer">
